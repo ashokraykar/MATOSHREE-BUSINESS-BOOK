@@ -31,10 +31,61 @@ body.admin-mode main > section.panel:not(#adminDashboardPanel){display:none!impo
 @media(max-width:650px){.wrap{padding:12px}.top{padding:14px;border-radius:16px}.brand{font-size:1.15rem}.panel{padding:17px;border-radius:16px}#authPanel{margin:24px 0;padding:22px}.stats{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
 
 @media(max-width:650px){.wrap{padding:14px}.stats{grid-template-columns:1fr}.form{grid-template-columns:1fr}.transactions th:nth-child(3),.transactions td:nth-child(3){display:none}}
-@media print{body{background:#fff}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:1px solid #bbb;break-inside:avoid}#authPanel,#entryForm,#status,#prototypeNote,#exportBtn,#pdfBtn,.transactions th:last-child,.transactions td:last-child{display:none!important}.transactions th,.transactions td{display:table-cell!important;color:#000}#listTitle:after{content:" — MATOSHREE BUSINESS BOOK"}footer{display:block}}@media print{body.month-report-print *{visibility:hidden!important}body.month-report-print #monthlyPanel,body.month-report-print #monthlyPanel *{visibility:visible!important}body.month-report-print #monthlyPanel{position:absolute;left:0;top:0;width:100%;margin:0;border:0;box-shadow:none}body.month-report-print #monthlyPanel button,body.month-report-print #monthlyPanel input,body.month-report-print #monthlyPanel label{display:none!important}body.month-report-print #monthTransactions .transactions th,body.month-report-print #monthTransactions .transactions td{display:table-cell!important;color:#000}body.month-report-print #monthTransactions{overflow:visible}}body.year-report-print *{visibility:hidden!important}body.year-report-print #yearlyPanel,body.year-report-print #yearlyPanel *{visibility:visible!important}body.year-report-print #yearlyPanel{position:absolute;left:0;top:0;width:100%;margin:0;border:0;box-shadow:none}body.year-report-print #yearlyPanel button,body.year-report-print #yearlyPanel select,body.year-report-print #yearlyPanel label{display:none!important}body.year-report-print #yearTransactions .transactions th,body.year-report-print #yearTransactions .transactions td{display:table-cell!important;color:#000}</style>
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:1px solid #bbb;break-inside:avoid}#authPanel,#entryForm,#status,#prototypeNote,#exportBtn,#pdfBtn,.transactions th:last-child,.transactions td:last-child{display:none!important}.transactions th,.transactions td{display:table-cell!important;color:#000}#listTitle:after{content:" — MATOSHREE BUSINESS BOOK"}footer{display:block}}@media print{body.month-report-print *{visibility:hidden!important}body.month-report-print #monthlyPanel,body.month-report-print #monthlyPanel *{visibility:visible!important}body.month-report-print #monthlyPanel{position:absolute;left:0;top:0;width:100%;margin:0;border:0;box-shadow:none}body.month-report-print #monthlyPanel button,body.month-report-print #monthlyPanel input,body.month-report-print #monthlyPanel label{display:none!important}body.month-report-print #monthTransactions .transactions th,body.month-report-print #monthTransactions .transactions td{display:table-cell!important;color:#000}body.month-report-print #monthTransactions{overflow:visible}}body.year-report-print *{visibility:hidden!important}body.year-report-print #yearlyPanel,body.year-report-print #yearlyPanel *{visibility:visible!important}body.year-report-print #yearlyPanel{position:absolute;left:0;top:0;width:100%;margin:0;border:0;box-shadow:none}body.year-report-print #yearlyPanel button,body.year-report-print #yearlyPanel select,body.year-report-print #yearlyPanel label{display:none!important}body.year-report-print #yearTransactions .transactions th,body.year-report-print #yearTransactions .transactions td{display:table-cell!important;color:#000}
+/* MATOSHREE premium dark + gold visual identity */
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#f3f5fa;background:#07111f}
+body{background:radial-gradient(ellipse at 50% -15%,#203653 0%,#0b1728 48%,#060d18 100%);color:#eef2f8}
+.wrap{max-width:1180px}
+.top{background:linear-gradient(120deg,#101f34,#0b1423);border:1px solid #34445b;box-shadow:0 16px 44px #0006;padding:18px 22px}
+.brand{color:#f3c969;font-size:1.55rem;letter-spacing:.8px}
+.muted{color:#a9b6c8}
+.panel{background:linear-gradient(145deg,#132238,#0e1a2b);border:1px solid #2a3c54;box-shadow:0 12px 34px #0004;color:#eef2f8}
+.panel h2,.panel h3{color:#f4d27f}
+.stat{background:linear-gradient(145deg,#1b304a,#13243a);border:1px solid #344a65;color:#dce5f1}
+.stat strong{color:#f4cf70}
+input,select{background:#0a1727;color:#f5f7fb;border:1px solid #40536d}
+input::placeholder{color:#8190a5}
+input:focus,select:focus{outline:3px solid #d7ad4b35;border-color:#d7ad4b}
+button{background:linear-gradient(135deg,#e7bd5b,#b47a20);color:#111827}
+button:hover{box-shadow:0 6px 18px #d7ad4b35}
+.secondary{background:#243750;color:#f1d58d;border:1px solid #526783}
+.danger{background:#4a2630;color:#ffd8dc;border:1px solid #74414b}
+.notice{background:#3b301b;color:#f4d99a;border:1px solid #6a5429}
+#authPanel{background:linear-gradient(145deg,#172a43,#0e1a2b);border-color:#465b77}
+#authPanel input{background:#0a1727}
+#headerBusinessLogo{width:104px!important;height:104px!important;background:#0b1728!important;border:1px solid #b88b38!important;padding:8px!important}
+.transactions th,.transactions td{border-bottom:1px solid #293b52}
+footer{padding:22px 4px;color:#8f9db0}
+.intro-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr);gap:22px;align-items:center;padding:30px;background:linear-gradient(120deg,#172b45,#101b2c 65%,#302719);border-color:#6b542d}
+.intro-kicker{color:#eac66e;font-weight:800;letter-spacing:2px;font-size:.78rem}
+.intro-panel h1{font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.2;color:#fff;margin:10px 0}
+.intro-panel p{color:#c3cfdd;line-height:1.75;margin:8px 0}
+.intro-mark{border:1px solid #725a30;background:#0b1728;border-radius:18px;padding:14px;text-align:center}
+.intro-mark img{width:min(100%,250px);height:auto;max-height:190px;object-fit:contain}
+.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.feature{padding:15px;border:1px solid #34465f;background:#122238;border-radius:14px}
+.feature strong{display:block;color:#f0cd77;margin-bottom:5px}
+.feature span{font-size:.88rem;color:#aebed0;line-height:1.5}
+@media(max-width:720px){.intro-panel{grid-template-columns:1fr;padding:22px}.intro-mark{display:none}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}.brand{font-size:1.2rem}}
+@media(max-width:420px){.feature-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body><main class="wrap">
 <header class="top"><div class="row" style="gap:12px"><img id="headerBusinessLogo" alt="Business logo" style="display:none;width:92px;height:92px;object-fit:contain;border-radius:14px;background:#fff;border:1px solid #e1e6ef;padding:5px"><div><div class="brand" id="headerBusinessName">📘 MATOSHREE BUSINESS BOOK</div><div class="muted" id="tagline">तुमचा व्यवसाय. तुमचा हिशोब.</div><div class="muted" id="headerOwnerDetails" style="font-size:.88rem;margin-top:4px"></div></div></div><div class="row" style="gap:8px"><button id="editBusinessProfileBtn" class="secondary" type="button" style="width:auto">✏️ Profile Edit</button><button id="headerLogoutBtn" class="danger" type="button" style="width:auto" hidden>Logout</button><select id="lang" aria-label="Language" style="max-width:150px"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select></div></header>
+<section class="panel intro-panel" id="productIntro">
+<div>
+<div class="intro-kicker">SMART BUSINESS MANAGEMENT PLATFORM</div>
+<h1>तुमच्या व्यवसायाचा हिशोब, आता एका स्मार्ट प्लॅटफॉर्मवर!</h1>
+<p><strong>MATOSHREE BUSINESS BOOK</strong> हे छोटे व्यावसायिक, दुकानदार आणि सेवा-व्यवसायांसाठी तयार केलेले डिजिटल हिशोब व्यवस्थापन साधन आहे. उत्पन्न, खर्च आणि आर्थिक रिपोर्ट्स एका ठिकाणी सोप्या पद्धतीने व्यवस्थापित करा.</p>
+<div class="feature-grid">
+<div class="feature"><strong>उत्पन्न व खर्च</strong><span>प्रत्येक व्यवहाराची सोपी नोंद आणि व्यवस्थापन.</span></div>
+<div class="feature"><strong>मासिक रिपोर्ट</strong><span>महिन्यानुसार उत्पन्न, खर्च आणि शिल्लक.</span></div>
+<div class="feature"><strong>वार्षिक विश्लेषण</strong><span>वर्षभराचा हिशोब आणि आलेख.</span></div>
+<div class="feature"><strong>Cloud Backup</strong><span>खात्यातील माहिती Sync आणि Backup सुविधा.</span></div>
+</div>
+</div>
+<div class="intro-mark"><img src="./logo.svg" alt="Matoshree Business Book logo"><div class="intro-kicker">YOUR BUSINESS. YOUR GROWTH.</div></div>
+</section>
 <section class="panel" id="adminDashboardPanel" style="display:none">
 <h2>🛡️ MATOSHREE BUSINESS BOOK — Admin Dashboard</h2>
 <p class="muted">स्वागत आहे. हे अधिकृत Admin खाते आहे.</p>
