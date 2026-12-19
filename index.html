@@ -189,7 +189,9 @@ en:{tag:'Your business. Your books.',overview:'Overview',inc:'Total income',exp:
 // Supabase browser client: publishable key only. RLS protects customer data.
 const SUPABASE_URL="https://udzkcvntxncikkbwrfyt.supabase.co";
 const SUPABASE_KEY="sb_publishable_GFqYEgzMe1cGahAyAr1Hrw_a6Dd0YWq";
-const sb=window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
+// Keep each browser tab's Supabase login separate (Admin and Customer can use different tabs).
+const TAB_AUTH_ID=(()=>{try{let id=sessionStorage.getItem('matoshree_tab_auth_id');if(!id){id=crypto.randomUUID();sessionStorage.setItem('matoshree_tab_auth_id',id)}return id}catch(e){return crypto.randomUUID()}})();
+const sb=window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,storageKey:'matoshree-auth-'+TAB_AUTH_ID,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
 let rows=[],currentUser=null,businessId=null,editingId=null;
 let financeChart=null;
 function money(n){return '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
