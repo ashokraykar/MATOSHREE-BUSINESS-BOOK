@@ -248,8 +248,29 @@ async function refreshAuth(){if(!sb){$('authStatus').textContent='Supabase ल�
 if(sb){sb.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAuth().catch(e=>$('authStatus').textContent='Cloud त्रुटी: '+e.message),0)});}else{$('authStatus').textContent='Supabase लायब्ररी लोड झाली नाही. इंटरनेट तपासा आणि पेज पुन्हा उघडा.';}
 $('refreshAdminCustomersBtn').addEventListener('click',()=>loadAdminCustomers().catch(e=>$('adminCustomerStatus').textContent='त्रुटी: '+e.message));
 $('subPlan').addEventListener('change',()=>{$('subAmount').value=$('subPlan').value==='yearly'?'999':'99'});
+function updateAdminSubscriptionDates(){
+ const startValue=$('subStartDate').value;
+ if(!startValue)return;
+ const [y,m,d]=startValue.split('-').map(Number);
+ const months=$('subPlan').value==='yearly'?12:1;
+ const nextMonth=new Date(y,m-1+months,1,12);
+ const lastDay=new Date(nextMonth.getFullYear(),nextMonth.getMonth()+1,0,12).getDate();
+ const boundary=new Date(nextMonth.getFullYear(),nextMonth.getMonth(),Math.min(d,lastDay),12);
+ boundary.setDate(boundary.getDate()-1);
+ const pad=n=>String(n).padStart(2,'0');
+ $('subEndDate').value=boundary.getFullYear()+'-'+pad(boundary.getMonth()+1)+'-'+pad(boundary.getDate());
+}
+function setDefaultAdminSubscriptionDates(){
+ const now=new Date();
+ const pad=n=>String(n).padStart(2,'0');
+ $('subStartDate').value=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+ updateAdminSubscriptionDates();
+}
+$('subPlan').addEventListener('change',()=>{$('subAmount').value=$('subPlan').value==='yearly'?'999':'99';updateAdminSubscriptionDates()});
+$('subStartDate').addEventListener('change',updateAdminSubscriptionDates);
+setDefaultAdminSubscriptionDates();
 $('refreshAdminSubscriptionsBtn').addEventListener('click',()=>loadAdminSubscriptions().catch(e=>$('adminSubscriptionStatus').textContent='त्रुटी: '+e.message));
-$('adminSubscriptionForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('adminSubscriptionFormStatus');const payload={business_id:$('subBusinessSelect').value,plan_type:$('subPlan').value,status:$('subStatus').value,start_date:$('subStartDate').value||null,end_date:$('subEndDate').value||null,amount:Number($('subAmount').value||0),payment_status:$('subPaymentStatus').value,payment_reference:$('subPaymentReference').value.trim()||null};if(!payload.business_id){msg.textContent='कृपया ग्राहक निवडा.';return}if(payload.start_date&&payload.end_date&&payload.end_date<payload.start_date){msg.textContent='समाप्ती तारीख सुरू तारखेपेक्षा आधी असू शकत नाही.';return}msg.textContent='जतन होत आहे...';try{const {error}=await sb.from('subscriptions').insert(payload);if(error)throw error;msg.textContent='Subscription जतन झाली.';$('adminSubscriptionForm').reset();$('subAmount').value=$('subPlan').value==='yearly'?'999':'99';await loadAdminSubscriptions()}catch(err){msg.textContent='त्रुटी: '+err.message}});
+$('adminSubscriptionForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('adminSubscriptionFormStatus');const payload={business_id:$('subBusinessSelect').value,plan_type:$('subPlan').value,status:$('subStatus').value,start_date:$('subStartDate').value||null,end_date:$('subEndDate').value||null,amount:Number($('subAmount').value||0),payment_status:$('subPaymentStatus').value,payment_reference:$('subPaymentReference').value.trim()||null};if(!payload.business_id){msg.textContent='कृपया ग्राहक निवडा.';return}if(payload.start_date&&payload.end_date&&payload.end_date<payload.start_date){msg.textContent='समाप्ती तारीख सुरू तारखेपेक्षा आधी असू शकत नाही.';return}msg.textContent='जतन होत आहे...';try{const {error}=await sb.from('subscriptions').insert(payload);if(error)throw error;msg.textContent='Subscription जतन झाली.';$('adminSubscriptionForm').reset();$('subAmount').value='99';setDefaultAdminSubscriptionDates();await loadAdminSubscriptions()}catch(err){msg.textContent='त्रुटी: '+err.message}});
 
 document.querySelectorAll('.renewalPlanBtn').forEach(btn=>btn.addEventListener('click',()=>{
  const plan=btn.dataset.plan;
