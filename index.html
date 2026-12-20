@@ -156,9 +156,10 @@ footer{padding:22px 4px;color:#8f9db0}
 <h2>💳 माझी Subscription</h2>
 <p class="muted">तुमच्या व्यवसायाच्या योजनेची आणि पेमेंटची माहिती.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0">
- <div class="stat"><span>Monthly Plan</span><strong>₹99 <small style="font-size:.8rem">/ महिना</small></strong><p class="muted" style="margin-bottom:0">लहान कालावधीची योजना</p></div>
- <div class="stat"><span>Yearly Plan</span><strong>₹999 <small style="font-size:.8rem">/ वर्ष</small></strong><p class="muted" style="margin-bottom:0">वार्षिक बचतीची योजना</p></div>
+ <div class="stat"><span>Monthly Plan</span><strong>₹99 <small style="font-size:.8rem">/ महिना</small></strong><p class="muted" style="margin-bottom:10px">लहान कालावधीची योजना</p><button type="button" class="secondary renewalPlanBtn" data-plan="monthly" aria-pressed="false">Monthly निवडा</button></div>
+ <div class="stat"><span>Yearly Plan</span><strong>₹999 <small style="font-size:.8rem">/ वर्ष</small></strong><p class="muted" style="margin-bottom:10px">वार्षिक बचतीची योजना</p><button type="button" class="secondary renewalPlanBtn" data-plan="yearly" aria-pressed="false">Yearly निवडा</button></div>
 </div>
+<p id="renewalSelectionStatus" class="muted" role="status">Renewal साठी वरील योजना निवडा. ही फक्त योजना निवड आहे; सध्या कोणतेही Payment किंवा Subscription तयार होत नाही.</p>
 <p class="notice">ऑनलाइन Renewal लवकरच उपलब्ध होईल. PhonePe Merchant Approval प्रलंबित असल्यामुळे सध्या येथे Payment स्वीकारले जात नाही. Payment सुरू झाल्यावरच Subscription Active केली जाईल.</p>
 <div class="stats">
 <div class="stat"><span>Plan</span><strong id="customerSubPlan">—</strong></div>
@@ -249,6 +250,11 @@ $('refreshAdminCustomersBtn').addEventListener('click',()=>loadAdminCustomers().
 $('refreshAdminSubscriptionsBtn').addEventListener('click',()=>loadAdminSubscriptions().catch(e=>$('adminSubscriptionStatus').textContent='त्रुटी: '+e.message));
 $('adminSubscriptionForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('adminSubscriptionFormStatus');const payload={business_id:$('subBusinessSelect').value,plan_type:$('subPlan').value,status:$('subStatus').value,start_date:$('subStartDate').value||null,end_date:$('subEndDate').value||null,amount:Number($('subAmount').value||0),payment_status:$('subPaymentStatus').value,payment_reference:$('subPaymentReference').value.trim()||null};if(!payload.business_id){msg.textContent='कृपया ग्राहक निवडा.';return}if(payload.start_date&&payload.end_date&&payload.end_date<payload.start_date){msg.textContent='समाप्ती तारीख सुरू तारखेपेक्षा आधी असू शकत नाही.';return}msg.textContent='जतन होत आहे...';try{const {error}=await sb.from('subscriptions').insert(payload);if(error)throw error;msg.textContent='Subscription जतन झाली.';$('adminSubscriptionForm').reset();$('subAmount').value='0';await loadAdminSubscriptions()}catch(err){msg.textContent='त्रुटी: '+err.message}});
 
+document.querySelectorAll('.renewalPlanBtn').forEach(btn=>btn.addEventListener('click',()=>{
+ const plan=btn.dataset.plan;
+ document.querySelectorAll('.renewalPlanBtn').forEach(other=>{other.setAttribute('aria-pressed',String(other===btn));other.textContent=other===btn?'✓ '+(plan==='monthly'?'Monthly निवडले':'Yearly निवडले'):(other.dataset.plan==='monthly'?'Monthly निवडा':'Yearly निवडा')});
+ $('renewalSelectionStatus').textContent=(plan==='monthly'?'Monthly ₹99 / महिना':'Yearly ₹999 / वर्ष')+' योजना निवडली आहे. PhonePe Approval मिळाल्यानंतरच पुढील Payment प्रक्रिया सुरू होईल. सध्या ही निवड जतन किंवा Charge केली जात नाही.';
+}));
 $('lang').addEventListener('change',translate);
 $('editBusinessProfileBtn').addEventListener('click',()=>{if(!currentUser){$('authStatus').textContent='Business Profile Edit करण्यासाठी आधी Login करा.';$('authPanel').scrollIntoView({behavior:'smooth',block:'center'});return}$('businessProfilePanel').style.display='';$('businessProfilePanel').scrollIntoView({behavior:'smooth',block:'start'});$('profileBusinessName').focus()});
 $('headerLogoutBtn').addEventListener('click',()=>$('logoutBtn').click());
